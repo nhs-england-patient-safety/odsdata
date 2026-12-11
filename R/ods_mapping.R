@@ -35,18 +35,7 @@ map_to_ods_codes <- function(
   to = setdiff(names(mapping), by)[1],
   ods_col = "ods_org_code",
   english_only = TRUE,
-  include_cols = c(
-    "org_name",
-    "org_type",
-    "org_country",
-    "org_region_code",
-    "org_region",
-    "org_legal_start",
-    "org_legal_end",
-    "org_operational_start",
-    "org_operational_end",
-    "org_successors"
-  ),
+  include_cols = ods_default_fields,
   on_missing = c("warn", "error", "silent")
 ) {
   # resolve to a single value before passing on

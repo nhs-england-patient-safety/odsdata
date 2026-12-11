@@ -72,7 +72,7 @@ The API holds a lot more than this, which could be added later.
 
 All three share these arguments:
 
-- `include_cols`: which ODS columns to add (`org_name`, `org_type`, `org_country`, `org_region_code`, `org_region`).
+- `include_cols`: which ODS columns to add (`org_name`, `org_primary_role`, `org_country`, `org_region_code`, `org_region`, `org_icb_code`, `org_icb`, `org_legal_start`, `org_legal_end`, `org_operational_start`, `org_operational_end`, `org_successors`, `org_operators`).
 - `english_only`: drop non-English organisations, keeping those with no country.
 - `on_missing`: what to do with codes that can't be resolved. `"warn"` (default) warns and carries on, `"error"` stops, `"silent"` says nothing. It covers codes ODS can't find, codes the mapping table can't resolve (see below), and failed requests. If every request fails, the function stops whatever `on_missing` is set to.
 

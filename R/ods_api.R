@@ -236,29 +236,6 @@ extract_ods_display <- function(response) {
     purrr::pluck("valueString", .default = NA_character_)
 }
 
-#' Pull a property's value out of a $lookup response
-#' Coded properties (NHSER, primaryRole) come back as valueCoding, others (country) as valueString
-#'
-#' @noRd
-extract_ods_property <- function(response, property) {
-  for (p in response$parameter) {
-    if (!identical(p$name, "property")) {
-      next
-    }
-    prop_name <- purrr::detect(p$part, \(x) identical(x$name, "code"))$valueCode
-    if (identical(prop_name, property)) {
-      val <- purrr::detect(p$part, \(x) identical(x$name, "value"))
-      return(purrr::pluck(
-        val,
-        "valueCoding",
-        "code",
-        .default = purrr::pluck(val, "valueString", .default = NA_character_)
-      ))
-    }
-  }
-  NA_character_
-}
-
 #' Pull every value of a property out of a $lookup response
 #' A property can appear more than once (e.g. predecessors, successors), and its value
 #' sits under a type-specific name (valueCode, valueString, valueDateTime, valueCoding, ...)
